@@ -1,3 +1,5 @@
+"""Shiny checks for each species, from a wild sprite or a summary sprite."""
+
 from dataclasses import dataclass
 
 from pkbt.session.instances import InstanceSlot

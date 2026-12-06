@@ -1,3 +1,5 @@
+"""Move through the bag and its item menus."""
+
 import time
 
 from pkbt.actions.input import press_wait_until

@@ -1,3 +1,5 @@
+"""Reset the game and reach the overworld."""
+
 import random
 import time
 

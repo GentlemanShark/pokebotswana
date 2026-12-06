@@ -1,3 +1,5 @@
+"""One button press, hold, or release."""
+
 from pkbt.input.key_event_type import KeyEventType
 from pkbt.input.key_type import KeyType
 from pkbt.config import DEFAULT_PUSH_TIME

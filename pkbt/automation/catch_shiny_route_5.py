@@ -1,3 +1,5 @@
+"""Catch a shiny on Route 5."""
+
 from pkbt.config import POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
@@ -13,10 +15,10 @@ import time
 import threading
 import random
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES =12
 BATTLE_SCREEN_DIALOGUE_BG_CROSSHAIR = (220, 146)
 BATTLE_SCREEN_DIALOGUE_BG_HEX = "#29526b"
@@ -27,7 +29,7 @@ EXCLUDED_POKEMON = ["PIDGEY", "ODDISH", "SUICUNE"]
 # The number of shiny pokemon to catch before the bot stops
 CATCH_LIMIT = 2
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 encounter_counts = {
     "PIDGEY": 0,
     "MEOWTH": 0,
@@ -371,7 +373,7 @@ def attempt(slot: InstanceSlot):
                 # equip_bike()
                 break
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT)
 group.start(fast_forward=True)
 group.run(attempt)

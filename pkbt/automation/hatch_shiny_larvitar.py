@@ -1,3 +1,5 @@
+"""Hatch eggs until one is a shiny Larvitar."""
+
 from pkbt.actions.hatching import (
     equip_bike_after_egg_pickup,
     open_pokemon_summary_of_last_party_member,

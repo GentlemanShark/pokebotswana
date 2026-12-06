@@ -1,3 +1,5 @@
+"""Fight, catch, and run from a wild encounter."""
+
 import time
 
 from pkbt.actions.input import press_wait_until, retry

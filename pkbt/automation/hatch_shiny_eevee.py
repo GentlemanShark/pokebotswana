@@ -18,15 +18,15 @@ import time
 import threading
 import random
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES =12
 CROSSHAIR = (105, 38)
 SHINY_STAR_HEX = "#ffd652"
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 runs = 0
 runs_lock = threading.Lock()
 
@@ -156,7 +156,7 @@ def attempt(slot: InstanceSlot):
         play_success(blocking=True)
         save_game()
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT)
 # Time to Shift+Tab the original windows. Replacements toggle it themselves.
 group.start(ready_pause=12)

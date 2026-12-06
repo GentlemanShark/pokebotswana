@@ -1,3 +1,5 @@
+"""Catch a shiny on Route 1."""
+
 from pkbt.config import POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
@@ -9,10 +11,10 @@ import time
 import threading
 import random
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES =12
 CROSSHAIR = (105, 38)
 SHINY_STAR_HEX = "#ffd652"
@@ -26,7 +28,7 @@ NON_SHINY_PIDGEY_HEX = "#ce8c63"
 NON_SHINY_SUICUNE_HEX = "#5a73d6"
 SHINY_PIDGEY_HEX = "#e7de00"
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 runs = 0
 runs_lock = threading.Lock()
 stop_all = False
@@ -274,7 +276,7 @@ def attempt(slot: InstanceSlot):
     play_success(blocking=True)
     group.stop.set()
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT)
 # Time to Shift+Tab the original windows. Replacements toggle it themselves.
 group.start(ready_pause=12)

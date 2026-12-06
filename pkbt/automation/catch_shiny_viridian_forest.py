@@ -1,3 +1,5 @@
+"""Catch a shiny in Viridian Forest."""
+
 from pkbt.config import POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
@@ -11,10 +13,10 @@ import time
 import threading
 import random
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES =12
 CROSSHAIR = (105, 38)
 SHINY_STAR_HEX = "#ffd652"
@@ -29,7 +31,7 @@ NON_SHINY_CATERPIE_HEX = "#7b9c63"
 NON_SHINY_PIKACHU_HEX = "#ffef00"
 NON_SHINY_METAPOD_HEX = "#9cd64a"
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 runs = 0
 pikachu_runs = 0
 runs_lock = threading.Lock()
@@ -306,7 +308,7 @@ def attempt(slot: InstanceSlot):
         else:
             continue
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT)
 group.start(fast_forward=True)
 group.run(attempt)

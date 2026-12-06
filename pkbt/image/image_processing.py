@@ -1,3 +1,5 @@
+"""Read and check a pixel on a GBA screenshot."""
+
 import time
 from pathlib import Path
 from PIL import Image, ImageDraw
