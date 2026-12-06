@@ -1,3 +1,5 @@
+"""Play the success sound."""
+
 import os
 # Suppress pygame welcome message
 os.environ['PYGAME_HIDE_SUPPORT_PROMPT'] = '1'

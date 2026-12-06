@@ -1,3 +1,5 @@
+"""Catch a shiny on Mt. Ember."""
+
 from pkbt.config import MGBA_SDL, POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
@@ -14,10 +16,10 @@ import threading
 import random
 from datetime import datetime
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES = 30
 BATTLE_SCREEN_DIALOGUE_BG_CROSSHAIR = (220, 146)
 BATTLE_SCREEN_DIALOGUE_BG_HEX = "#29526b"
@@ -30,7 +32,7 @@ CATCH_LIMIT = 2
 # Added to every fixed sleep. The reset delay stays a random range.
 SLEEP_DELTA = 0.0
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 encounter_counts = {
     "MACHOP": 0,
     "MACHOKE": 0,
@@ -394,7 +396,7 @@ def attempt(slot: InstanceSlot):
                 # equip_bike()
                 break
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT, exe=MGBA_SDL)
 group.start(fast_forward=True, minimize=True)
 group.run(attempt)

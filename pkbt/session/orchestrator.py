@@ -1,3 +1,5 @@
+"""An mGBA process paired with its socket connection."""
+
 import subprocess
 from typing import Callable
 from pkbt.session.emulator import EmulatorProc

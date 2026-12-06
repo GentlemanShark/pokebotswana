@@ -1,3 +1,5 @@
+"""Walk back and forth until a wild encounter starts."""
+
 import time
 
 from pkbt.actions.input import retry

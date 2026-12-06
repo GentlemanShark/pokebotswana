@@ -1,3 +1,5 @@
+"""Move the encounter command cursor and the fight cursor."""
+
 from pkbt.actions.input import press_wait_until
 from pkbt.input.key_type import KeyType
 from pkbt.screen.encounter import ENCOUNTER_MENU_OPTIONS, assert_encounter_menu_option_is_selected, assert_fight_menu_cursor_is_at, encounter_menu_option_grid, encounter_menu_option_index, encounter_menu_selected_option, fight_menu_move_index, fight_menu_selected_index, fight_menu_slot_grid

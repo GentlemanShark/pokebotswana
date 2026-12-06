@@ -1,3 +1,5 @@
+"""Catch a shiny Skarmory in Sevault Canyon."""
+
 from pkbt.actions.encounter import catch_pokemon, progress_from_new_encounter_to_action_prompt
 from pkbt.actions.encounter import false_swipe_until_wild_pokemon_low_hp, run_away_from_encounter
 from pkbt.actions.movement import zigzag_until_wild_encounter_message
@@ -41,5 +43,5 @@ def attempt(slot: InstanceSlot):
 
 # Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, exe=MGBA_SDL)
-group.start(fast_forward=True, minimize=True)
+group.start(fast_forward=True, minimize=False)
 group.run(attempt)

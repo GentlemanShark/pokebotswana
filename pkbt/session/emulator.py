@@ -1,3 +1,5 @@
+"""Start and stop an mGBA process."""
+
 from pathlib import Path
 import os
 import subprocess
@@ -49,7 +51,7 @@ class EmulatorProc:
         return self.process.poll() is None
 
 
-"""For testing purposes, we can run the module directly to start and stop the emulator."""
+# For testing purposes, we can run the module directly to start and stop the emulator.
 
 if __name__ == "__main__":
 

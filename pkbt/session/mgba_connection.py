@@ -1,3 +1,5 @@
+"""The socket connection to one mGBA instance."""
+
 import socket
 import time
 import threading
@@ -7,7 +9,7 @@ from pkbt.input.key_event_type import KeyEventType
 from pkbt.input.key_type import KeyType, KEY_TYPES
 from pkbt.input.key_state import KeyState
 
-"""Control characters for other non-key state messages"""
+# Control characters for other non-key state messages
 RESET_CTRL_CHAR = "\x02"
 SCREENSHOT_CTRL_CHAR = "\x03"
 FAST_FORWARD_CTRL_CHAR = "\x04"

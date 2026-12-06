@@ -1,3 +1,5 @@
+"""Open the start menu, move its cursor, and save."""
+
 from pkbt.actions.input import press_wait_until
 from pkbt.input.key_type import KeyType
 from pkbt.image.image_processing import assert_hex_at_position

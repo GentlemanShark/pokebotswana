@@ -1,3 +1,5 @@
+"""Which buttons are held, as the bitmask the mGBA socket server expects."""
+
 from typing import Dict
 from pkbt.input.key_type import KeyType, KEY_TYPES
 

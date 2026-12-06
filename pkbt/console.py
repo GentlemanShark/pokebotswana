@@ -1,3 +1,5 @@
+"""Names and text safe for the Windows console."""
+
 def callable_name(fn) -> str:
     """Name a function in a log line.
 

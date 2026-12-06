@@ -1,3 +1,5 @@
+"""Buy Scyther until one is shiny."""
+
 from pkbt.config import POKEMON_RED_ROM, MGBA_SDL
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
@@ -14,10 +16,10 @@ import threading
 import random
 from datetime import datetime
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES =30
 BATTLE_SCREEN_DIALOGUE_BG_CROSSHAIR = (220, 146)
 BATTLE_SCREEN_DIALOGUE_BG_HEX = "#29526b"
@@ -28,7 +30,7 @@ EXCLUDED_POKEMON = []
 # The number of shiny pokemon to catch before the bot stops
 CATCH_LIMIT = 3
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 encounter_counts = {
     "SCYTHER": 0,
 }
@@ -435,7 +437,7 @@ def attempt(slot: InstanceSlot):
     #             # equip_bike()
     #             break
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 group = InstanceGroup(NUM_INSTANCES, POKEMON_RED_ROM, starting_port=STARTING_PORT, exe=MGBA_SDL)
 group.start(fast_forward=True)
 group.run(attempt)

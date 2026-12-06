@@ -1,6 +1,8 @@
-from enum import Enum, auto
+"""Whether a button is pressed, held, or released."""
+
+from enum import Enum
 
 class KeyEventType(Enum):
-    PUSH = auto()
-    HOLD = auto()
-    RELEASE = auto()
+    PUSH = 1
+    HOLD = 2
+    RELEASE = 3

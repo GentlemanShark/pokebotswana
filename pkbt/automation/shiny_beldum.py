@@ -20,18 +20,18 @@ import time
 import threading
 import random
 
-"""Constants"""
+# Constants
 STARTING_PORT = 8888 # Leave me alone
 
-"""Tweak as desired"""
+# Tweak as desired
 NUM_INSTANCES = 15
 CROSSHAIR = (40, 53)
 BLUEISH_HEX = "#4a84d6"
 
-"""Shared thread-safe variables"""
+# Shared thread-safe variables
 runs = 0
 
-"""The task that will be performed by each orchestrator"""
+# The task that will be performed by each orchestrator
 def task(o: Orchestrator, idx: int):
     global runs
 
@@ -99,7 +99,7 @@ def task(o: Orchestrator, idx: int):
             play_success(blocking=True)
             break
 
-"""Putting it all together and running it"""
+# Putting it all together and running it
 
 # Create the orchestrators
 orchestrators = []

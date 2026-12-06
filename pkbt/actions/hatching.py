@@ -1,3 +1,5 @@
+"""Pick up an egg, hatch it, and open its summary."""
+
 import time
 
 from pkbt.actions.input import retry, press_wait_until

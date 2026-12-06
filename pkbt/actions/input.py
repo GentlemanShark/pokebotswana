@@ -1,3 +1,5 @@
+"""Press a key and retry until the screen matches."""
+
 import time
 from typing import Callable
 
