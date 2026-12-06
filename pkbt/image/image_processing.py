@@ -1,12 +1,10 @@
 import time
 from pathlib import Path
-
 from PIL import Image, ImageDraw
 
 from pkbt.assert_log import duplicate_failed_screenshot
 from pkbt.config import TEMP_DIR
 from pkbt.session.instances import InstanceSlot, slot_dir
-from pkbt.screen.species import SpriteCheck
 
 def debug_shot(filename: str) -> tuple[Path, str]:
     """A keep-a-picture screenshot in <repo>/temp. Lua writes the relative path."""
@@ -23,27 +21,6 @@ def pixel_rgb(path, x, y) -> tuple[int, int, int]:
 def pixel_hex(path, x, y):
     r, g, b = pixel_rgb(path, x, y)
     return f"#{r:02x}{g:02x}{b:02x}"
-
-def dialogue_arrow_is_visible(path, take_screenshot=None, timeout=2.0) -> bool:
-    """True when the red continue arrow is showing in the message box.
-
-    The arrow stays on one row. Its horizontal position follows the text, so
-    the row is scanned from x=10 through x=230.
-
-    Pass take_screenshot to wait for a new capture. Without it, path is read as it is.
-    """
-    dialogue_arrow_y = 127
-    dialogue_arrow_x_start = 10
-    dialogue_arrow_x_end = 230
-    dialogue_arrow_rgb = (255, 0, 0)
-    if take_screenshot is not None:
-        pixel_hex_when_ready(path, dialogue_arrow_x_start, dialogue_arrow_y, take_screenshot, timeout)
-    with Image.open(path) as im:
-        rgb = im.convert("RGB")
-        for x in range(dialogue_arrow_x_start, dialogue_arrow_x_end + 1):
-            if rgb.getpixel((x, dialogue_arrow_y)) == dialogue_arrow_rgb:
-                return True
-    return False
 
 def pixel_hex_when_ready(path, x, y, take_screenshot, timeout=2.0):
     """Take a new screenshot, then read one pixel from it.
@@ -80,11 +57,6 @@ def get_pixel_hex(slot: InstanceSlot, xy: tuple[int, int], timeout=2.0) -> str:
         timeout,
     )
 
-def summary_sprite_is_shiny(slot: InstanceSlot, summary: SpriteCheck, timeout=2.0) -> bool:
-    """Return True when the summary sprite's crosshair pixel is not its normal color."""
-    pixel_hex = get_pixel_hex(slot, summary.crosshair, timeout)
-    return pixel_hex != summary.normal_hex
-
 def assert_hex_at_position(slot: InstanceSlot, xy: tuple[int, int], hex: str, timeout=2.0) -> None:
     """Raise if the hex color at xy is not the given hex.
 
@@ -114,7 +86,7 @@ def save_with_crosshair(src_path, out_path, x, y):
 
     # Vertical line (top to bottom) - x controls horizontal position
     draw.line([(x, 0), (x, im.height - 1)], fill=neon_green, width=1)
-    # Horizontal line (left to right) - y controls vertical position  
+    # Horizontal line (left to right) - y controls vertical position
     draw.line([(0, y), (im.width - 1, y)], fill=neon_green, width=1)
 
     # Save clone
