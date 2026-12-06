@@ -2,8 +2,9 @@ from pkbt.config import POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
 from pkbt.input.key_type import KeyType
-from pkbt.screen.image_processing import pixel_hex_when_ready, dialogue_arrow_is_visible, debug_shot
-from pkbt.screen.text import FULL_DIALOGUE_BOX, PLAYER_PKMN_STATUS_BOX, read_text
+from pkbt.screen.encounter import encounter_dialogue_arrow_is_visible, encounter_dialogue_entered_wild_encounter, PLAYER_PKMN_STATUS_BOX
+from pkbt.image.image_processing import pixel_hex_when_ready, debug_shot
+from pkbt.image.tesseract import read_text
 from pkbt.audio import play_success
 from pkbt.session.instances import InstanceGroup, InstanceSlot, slot_dir
 from pkbt.screen.species import SPECIES
@@ -122,9 +123,9 @@ def attempt(slot: InstanceSlot):
             lambda: o.client.save_screenshot_to_file(f"{idx}.png"),
         )
 
-    def dialogue_arrow_is_visible_on_screen():
+    def encounter_dialogue_arrow_is_visible_on_screen():
         slot.abort_if_frozen()
-        return dialogue_arrow_is_visible(
+        return encounter_dialogue_arrow_is_visible(
             slot_dir(idx) / f"{idx}.png",
             lambda: o.client.save_screenshot_to_file(f"{idx}.png"),
         )
@@ -133,17 +134,6 @@ def attempt(slot: InstanceSlot):
         slot.abort_if_frozen()
         bg_hex = capture_pixel(BATTLE_SCREEN_DIALOGUE_BG_CROSSHAIR[0], BATTLE_SCREEN_DIALOGUE_BG_CROSSHAIR[1])
         return bg_hex == BATTLE_SCREEN_DIALOGUE_BG_HEX
-
-    def get_wild_pokemon_name():
-        slot.abort_if_frozen()
-        path = slot_dir(idx) / f"{idx}.png"
-        capture_pixel(FULL_DIALOGUE_BOX[0], FULL_DIALOGUE_BOX[1])
-        text = "".join(read_text(path, FULL_DIALOGUE_BOX).split()).upper()
-        prefix = "WILD"
-        for suffix in ("APPEARED!", "OPPEORED!"):
-            if text.startswith(prefix) and text.endswith(suffix):
-                return text[len(prefix):-len(suffix)]
-        return ""
 
     def increment_encounter_count(pokemon_name: str):
         slot.abort_if_frozen()
@@ -329,9 +319,10 @@ def attempt(slot: InstanceSlot):
     while not group.stop.is_set():
         brief_zigzag()
         if entered_battle():
-            while not dialogue_arrow_is_visible_on_screen():
+            while not encounter_dialogue_arrow_is_visible_on_screen():
                 time.sleep(0.1)
-            pokemon_name = get_wild_pokemon_name()
+            slot.abort_if_frozen()
+            pokemon_name = encounter_dialogue_entered_wild_encounter(slot)
             increment_encounter_count(pokemon_name)
             if get_total_encounter_count() % 50 == 0:
                 print(f"Total Encounter Count: {get_total_encounter_count()}")

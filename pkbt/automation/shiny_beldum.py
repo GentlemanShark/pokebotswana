@@ -14,7 +14,7 @@ from pkbt.session.emulator import EmulatorProc
 from pkbt.session.mgba_connection import MGBAConnection
 from pkbt.config import MGBA_DEV, SERVER_SCRIPT, SESSION_DIR
 from pkbt.session.windowing import Window, arrange_windows_auto_grid, minimize_windows_starting_with, get_primary_screen_width
-from pkbt.screen.image_processing import pixel_hex
+from pkbt.image.image_processing import pixel_hex
 from pkbt.audio import play_success
 import time
 import threading

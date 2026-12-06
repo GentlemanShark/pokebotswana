@@ -1,5 +1,8 @@
 from dataclasses import dataclass
 
+from pkbt.session.instances import InstanceSlot
+from pkbt.image.image_processing import get_pixel_hex
+
 @dataclass(frozen=True)
 class SpriteCheck:
     crosshair: tuple[int, int]
@@ -21,6 +24,25 @@ class Species:
         if self.summary is None:
             raise ValueError("Species has no summary sprite check")
         return self.summary
+
+def wild_is_shiny_of_species(slot: InstanceSlot, species_name: str, timeout=2.0) -> bool:
+    """Return True when that species' wild encounter sprite is not its normal color.
+
+    species_name is a SPECIES key, such as "SKARMORY".
+    """
+    return _sprite_is_shiny(slot, SPECIES[species_name].require_wild(), timeout)
+
+def summary_is_shiny_of_species(slot: InstanceSlot, species_name: str, timeout=2.0) -> bool:
+    """Return True when that species' summary sprite is not its normal color.
+
+    species_name is a SPECIES key, such as "LARVITAR".
+    """
+    return _sprite_is_shiny(slot, SPECIES[species_name].require_summary(), timeout)
+
+def _sprite_is_shiny(slot: InstanceSlot, check: SpriteCheck, timeout=2.0) -> bool:
+    """Return True when the crosshair pixel is not the sprite's normal color."""
+    pixel = get_pixel_hex(slot, check.crosshair, timeout)
+    return pixel != check.normal_hex
 
 SPECIES = {
     "ABRA": Species(
@@ -364,7 +386,8 @@ SPECIES = {
         wild=SpriteCheck(
             crosshair=(193, 50),
             normal_hex="#ce7b10"
-        )
+        ),
+        other_names=["LLEOWH"],
     ),
     "METAPOD": Species(
         wild=SpriteCheck(
@@ -418,7 +441,8 @@ SPECIES = {
         wild=SpriteCheck(
             crosshair=(174, 47),
             normal_hex="#ded6d6"
-        )
+        ),
+        other_names=["DNIH", "DNIS"],
     ),
     "PARAS": Species(
         wild=SpriteCheck(
@@ -442,7 +466,8 @@ SPECIES = {
         wild=SpriteCheck(
             crosshair=(174, 58),
             normal_hex="#6394c6"
-        )
+        ),
+        other_names=["PFMPE"],
     ),
     "PIDGEOTTO": Species(
         wild=SpriteCheck(
@@ -532,7 +557,8 @@ SPECIES = {
         wild=SpriteCheck(
             crosshair=(171, 43),
             normal_hex="#c6c6ce"
-        )
+        ),
+        other_names=["SARLORM"],
     ),
     "SEEL": Species(
         wild=SpriteCheck(

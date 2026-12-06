@@ -1,103 +1,12 @@
-"""Functions which can dictate the behavior of the bot on a game-level (as opposed to an emulator level).
-Intended to be used in automation scripts like egg-hatchers and shiny-catchers.
-Example:
-- Advancing through dialogue
-- Making a selection on a menu
-"""
-
 import time
-from typing import Callable
-from pkbt.assert_log import retry_loop, set_retry_attempt
-from pkbt.session.instances import InstanceSlot
-from pkbt.console import callable_name, for_console
+
+from pkbt.actions.input import retry, press_wait_until
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
 from pkbt.input.key_type import KeyType
-import random
-from pkbt.screen.text import assert_on_continue_screen, assert_contains_dialogue_text
-from pkbt.screen.image_processing import assert_not_hex_at_position, assert_hex_at_position, get_pixel_hex
-
-# Bot may not process inputs when several mGBA instances are running in parallel.
-# It will attempt to detect this and retry the action up to MAX_TRIES times.
-MAX_TRIES = 3
-
-# Basic input function(s)
-def press_wait_until(slot: InstanceSlot, key: KeyType, time_before_assertion: float, assertion: Callable[[], None]):
-    """Sequentially:
-    - Presses the given key
-    - Waits for the given time
-    - Asserts the given condition
-
-    If the assertion fails, repeats the process up to MAX_TRIES times.
-    """
-    def press_and_assert():
-        slot.orch.client.execute_event(KeyEvent(KeyEventType.PUSH, key))
-        time.sleep(time_before_assertion)
-        assertion()
-    press_and_assert.__name__ = f"{key.name} {callable_name(assertion)}"
-    _retry(slot, press_and_assert)
-
-def _retry(slot: InstanceSlot, callback, timer=3, max_tries=MAX_TRIES):
-    tries = 1
-    has_previosuly_failed = False
-    with retry_loop(callback.__name__):
-        while tries <= max_tries:
-            slot.abort_if_frozen()
-            set_retry_attempt(tries)
-            try:
-                callback()
-                if has_previosuly_failed:
-                    print(f"[{slot.idx}] Successfully completed {callback.__name__} after {tries} tries")
-                return # Success
-            except Exception as e:
-                print(f"[{slot.idx}] Retrying {callback.__name__} after {tries} failure(s): {for_console(e)}")
-                has_previosuly_failed = True
-                time.sleep(timer)
-                tries += 1
-        raise Exception(f"[{slot.idx}] Abandoned {callback.__name__} after {max_tries} tries, restarting game in slot {slot.idx}")
-
-
-# Functions for starting/restarting the game
-
-def reset_game(slot: InstanceSlot):
-    """Reset the game in the given slot.
-    """
-    slot.orch.client.reset_game()
-
-def reset_game_and_proceed_to_continue_screen(slot: InstanceSlot):
-    """Reset the game in the given slot and proceed to the continue screen.
-    """
-    slot.abort_if_frozen()
-    # The seed is the time from reset until the A press leaves PRESS START.
-    # That press can hit 1024 seeds, one per frame for about 17s of game
-    # time. The spread below is that long at roughly 10x fast-forward.
-    # PRESS START restarts the intro after about 45s of game time.
-    reset_game(slot)
-    time.sleep(random.uniform(0.7, 2.5))
-    # Progress through enough of the startup sequence to reach the recap
-    for _ in range(3):
-        slot.orch.client.execute_event(KeyEvent(KeyEventType.PUSH, KeyType.A))
-        time.sleep(0.7)
-    time.sleep(1)
-    assert_on_continue_screen(slot)
-
-def start_game_and_proceed_to_overworld(slot: InstanceSlot):
-    """Start the game and proceed to the overworld.
-    - Resets the game
-    - Proceeds to the continue screen
-    - Presses A to start the game
-    - Presses B twice to proceed to the overworld, skipping the recap
-    """
-    slot.abort_if_frozen()
-    reset_game_and_proceed_to_continue_screen(slot)
-    slot.orch.client.execute_event(KeyEvent(KeyEventType.PUSH, KeyType.A))
-    time.sleep(0.7)
-    for _ in range(2):
-        slot.orch.client.execute_event(KeyEvent(KeyEventType.PUSH, KeyType.B))
-        time.sleep(0.7)
-
-
-# Functions for hatching eggs
+from pkbt.image.image_processing import assert_hex_at_position, assert_not_hex_at_position, get_pixel_hex
+from pkbt.screen.overworld import assert_contains_dialogue_text
+from pkbt.session.instances import InstanceSlot
 
 def pick_up_egg(slot: InstanceSlot):
     """Pick up an egg from Old Man.
@@ -183,7 +92,7 @@ def watch_hatching_and_decline_nickname(slot: InstanceSlot):
     # Ensure we're in "Huh?" dialogue
     def dialogue_huh():
         assert_contains_dialogue_text(slot, ".Huh?")
-    _retry(slot, dialogue_huh)
+    retry(slot, dialogue_huh)
     # Advance to hatching screen, stopping at the nickname YES/NO selection
     press_wait_until(slot, KeyType.A, 3.5, lambda: assert_hex_at_position(slot, (170, 80), "#636363"))
     # Move rename cursor to NO

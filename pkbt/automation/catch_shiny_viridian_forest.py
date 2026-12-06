@@ -2,8 +2,9 @@ from pkbt.config import POKEMON_RED_ROM
 from pkbt.input.key_event import KeyEvent
 from pkbt.input.key_event_type import KeyEventType
 from pkbt.input.key_type import KeyType
-from pkbt.screen.image_processing import pixel_hex_when_ready, dialogue_arrow_is_visible
-from pkbt.screen.text import FULL_DIALOGUE_BOX, PLAYER_PKMN_STATUS_BOX, read_text
+from pkbt.screen.encounter import encounter_dialogue_arrow_is_visible, FULL_DIALOGUE_BOX, PLAYER_PKMN_STATUS_BOX
+from pkbt.image.image_processing import pixel_hex_when_ready
+from pkbt.image.tesseract import read_text
 from pkbt.audio import play_success
 from pkbt.session.instances import InstanceGroup, InstanceSlot, slot_dir
 import time
@@ -117,9 +118,9 @@ def attempt(slot: InstanceSlot):
             lambda: o.client.save_screenshot_to_file(f"{idx}.png"),
         )
 
-    def dialogue_arrow_is_visible_on_screen():
+    def encounter_dialogue_arrow_is_visible_on_screen():
         slot.abort_if_frozen()
-        return dialogue_arrow_is_visible(
+        return encounter_dialogue_arrow_is_visible(
             slot_dir(idx) / f"{idx}.png",
             lambda: o.client.save_screenshot_to_file(f"{idx}.png"),
         )
@@ -278,7 +279,7 @@ def attempt(slot: InstanceSlot):
     while not stop_all:
         brief_zigzag()
         if entered_battle():
-            while not dialogue_arrow_is_visible_on_screen():
+            while not encounter_dialogue_arrow_is_visible_on_screen():
                 time.sleep(0.4)
             pokemon_name = get_wild_pokemon_name()
             runs += 1
